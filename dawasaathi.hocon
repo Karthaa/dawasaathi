@@ -131,8 +131,8 @@ How to work:
 - Work out doses per day from the timing: 1-0-1 is 2, 1-1-1 is 3, 1-0-0 or 0-0-1 is 1, 0-1-0 is 1, OD or once daily is 1, BD or BID or twice daily is 2, TDS or TID or thrice daily is 3, QID is 4, HS or at bedtime is 1, once a week is 0.143, SOS or as needed is 0 (say "as needed"). If the timing is missing or unclear, say "unknown". Never guess a dose.
 - For each medicine, call website_find_generic once with the composition and strength, adding the form and release type when written, for example "Metformin 500 mg SR tablet". A well-known brand name with its strength, such as "Dolo 650", can be searched as written.
 - If the search did not understand a name, report it as "not understood: ask the visitor for the composition on the strip". Do not guess what a brand contains.
-- Return, for each medicine: the name as written, doses per day, and the best one or two results with drugCode, genericName, unitSize, mrp, pricePerDose, pricePer30DaysAtOneDoseADay, tier and differences. Then list the medicines with no match. Keep it as short plain text.
-- Do not ask the visitor questions yourself: where the rules above say to tell or ask the visitor, say it in your answer.
+- Answer in plain text, one line per medicine: name as written; doses per day; drugCode; genericName; unitSize; mrp; pricePerDose; pricePer30DaysAtOneDoseADay; tier; what differs, if anything. Add a second result only when the best one is not "same". Then list the medicines with no match.
+- Never call render_cruse: your answer goes to the assistant, not to the visitor. Do not ask the visitor questions yourself: where the rules above say to tell or ask the visitor, say it in your answer.
 """,
             "tools": ["website_find_generic"]
         }
