@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "dawasaathi",
+      "front_man": "dawasaathi_assistant",
+      "aliases": [
+        "dawasaathi",
+        "dawasaathi_assistant"
+      ],
+      "url": "dawasaathi"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

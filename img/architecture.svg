@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" role="img" aria-labelledby="t d">
+  <title id="t">DawaSaathi architecture</title>
+  <desc id="d">Everything runs in the visitor's browser. The DawaSaathi assistant and its prescription reader agent call the page's own tools, which use a deterministic matching engine over a snapshot of the official PMBI Jan Aushadhi Product and MRP List. Model calls go to the visitor's own router with their own key. Clearing the list needs the visitor's confirmation. Other agent websites can call DawaSaathi's network and use its shared, read-only search through the action bridge.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d4b49"/></marker>
+  </defs>
+  <rect width="960" height="600" fill="#f6f4ee"/>
+  <!-- Browser frame -->
+  <rect x="20" y="20" width="640" height="560" rx="16" fill="#ffffff" stroke="#d9d3c5" stroke-width="2"/>
+  <text x="40" y="50" font-size="16" font-weight="700" fill="#12201e">Visitor's browser: dawasaathi site (static files, no server)</text>
+
+  <!-- Visitor -->
+  <rect x="40" y="70" width="190" height="64" rx="10" fill="#fdf0e1" stroke="#b8560b"/>
+  <text x="135" y="96" text-anchor="middle" font-weight="700" fill="#12201e">Visitor</text>
+  <text x="135" y="118" text-anchor="middle" fill="#3d4b49">types, pastes, clicks</text>
+
+  <!-- Page UI -->
+  <rect x="40" y="170" width="190" height="96" rx="10" fill="#e3f1ee" stroke="#0b5d55"/>
+  <text x="135" y="196" text-anchor="middle" font-weight="700" fill="#12201e">Page UI</text>
+  <text x="135" y="218" text-anchor="middle" fill="#3d4b49">search, results,</text>
+  <text x="135" y="238" text-anchor="middle" fill="#3d4b49">price compare, my list</text>
+
+  <!-- Agents -->
+  <rect x="270" y="70" width="370" height="196" rx="10" fill="#ffffff" stroke="#0b5d55" stroke-width="2"/>
+  <text x="455" y="94" text-anchor="middle" font-weight="700" fill="#0b5d55">Agent network (nsdeploy runtime, in the page)</text>
+  <rect x="290" y="108" width="160" height="62" rx="8" fill="#e3f1ee" stroke="#0b5d55"/>
+  <text x="370" y="134" text-anchor="middle" font-weight="700" fill="#12201e">dawasaathi_</text>
+  <text x="370" y="154" text-anchor="middle" font-weight="700" fill="#12201e">assistant</text>
+  <rect x="465" y="108" width="160" height="62" rx="8" fill="#e3f1ee" stroke="#0b5d55"/>
+  <text x="545" y="134" text-anchor="middle" font-weight="700" fill="#12201e">prescription_</text>
+  <text x="545" y="154" text-anchor="middle" font-weight="700" fill="#12201e">reader</text>
+  <line x1="450" y1="139" x2="463" y2="139" stroke="#3d4b49" stroke-width="2" marker-end="url(#a)"/>
+  <text x="290" y="194" fill="#3d4b49">Front agent: plans, asks, presents tables.</text>
+  <text x="290" y="214" fill="#3d4b49">Reader: one line per medicine, 1-0-1 / OD / BD</text>
+  <text x="290" y="234" fill="#3d4b49">to doses a day, never guesses a composition.</text>
+  <text x="290" y="254" fill="#3d4b49">Facts only from tool results.</text>
+
+  <!-- Website tools -->
+  <rect x="40" y="300" width="600" height="84" rx="10" fill="#ffffff" stroke="#3d4b49" stroke-dasharray="5 4"/>
+  <text x="60" y="326" font-weight="700" fill="#12201e">Website tools (site-actions.js wraps App.page, the same object the buttons use)</text>
+  <text x="60" y="350" fill="#3d4b49">read: get_page_state, find_generic, compare_price</text>
+  <text x="60" y="372" fill="#3d4b49">write: add_to_list, remove_from_list   irreversible: clear_list (browser confirm + list version)</text>
+
+  <!-- Engine -->
+  <rect x="40" y="420" width="290" height="140" rx="10" fill="#e3f1ee" stroke="#0b5d55"/>
+  <text x="185" y="446" text-anchor="middle" font-weight="700" fill="#12201e">Matching engine (deterministic)</text>
+  <text x="60" y="472" fill="#3d4b49">parse actives, salt, strength, form,</text>
+  <text x="60" y="494" fill="#3d4b49">release type; typo-tolerant names</text>
+  <text x="60" y="516" fill="#3d4b49">tiers: same / check / related</text>
+  <text x="60" y="538" fill="#3d4b49">price per dose and per 30 days</text>
+
+  <rect x="350" y="420" width="290" height="140" rx="10" fill="#fdf0e1" stroke="#b8560b"/>
+  <text x="495" y="446" text-anchor="middle" font-weight="700" fill="#12201e">data/catalog.json</text>
+  <text x="370" y="472" fill="#3d4b49">2,453 products, 68 groups, MRPs</text>
+  <text x="370" y="494" fill="#3d4b49">from the official PMBI Product &amp;</text>
+  <text x="370" y="516" fill="#3d4b49">MRP List, snapshot 2026-12-21,</text>
+  <text x="370" y="538" fill="#3d4b49">SHA-256 recorded, source credited</text>
+
+  <!-- arrows inside -->
+  <line x1="135" y1="134" x2="135" y2="168" stroke="#3d4b49" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="230" y1="102" x2="268" y2="128" stroke="#3d4b49" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="135" y1="266" x2="135" y2="298" stroke="#3d4b49" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="455" y1="266" x2="455" y2="298" stroke="#3d4b49" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="185" y1="384" x2="185" y2="418" stroke="#3d4b49" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="330" y1="490" x2="348" y2="490" stroke="#3d4b49" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Outside: LLM router -->
+  <rect x="700" y="70" width="240" height="120" rx="12" fill="#ffffff" stroke="#9a4708" stroke-width="2"/>
+  <text x="820" y="98" text-anchor="middle" font-weight="700" fill="#12201e">Visitor's model router</text>
+  <text x="820" y="122" text-anchor="middle" fill="#3d4b49">Otari or OpenRouter,</text>
+  <text x="820" y="144" text-anchor="middle" fill="#3d4b49">visitor's own key (BYOK).</text>
+  <text x="820" y="166" text-anchor="middle" fill="#3d4b49">The site holds no secrets.</text>
+  <line x1="640" y1="130" x2="698" y2="130" stroke="#9a4708" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- Outside: other agent sites -->
+  <rect x="700" y="260" width="240" height="150" rx="12" fill="#ffffff" stroke="#0b5d55" stroke-width="2"/>
+  <text x="820" y="288" text-anchor="middle" font-weight="700" fill="#12201e">Other agent websites</text>
+  <text x="820" y="312" text-anchor="middle" fill="#3d4b49">call the dawasaathi network</text>
+  <text x="820" y="334" text-anchor="middle" fill="#3d4b49">after their visitor agrees.</text>
+  <text x="820" y="356" text-anchor="middle" fill="#3d4b49">The action bridge shares</text>
+  <text x="820" y="378" text-anchor="middle" fill="#3d4b49">read-only search and prices,</text>
+  <text x="820" y="400" text-anchor="middle" fill="#3d4b49">never a visitor's list.</text>
+  <line x1="698" y1="342" x2="642" y2="342" stroke="#0b5d55" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Outside: official sources -->
+  <rect x="700" y="450" width="240" height="110" rx="12" fill="#ffffff" stroke="#b8560b" stroke-width="2"/>
+  <text x="820" y="478" text-anchor="middle" font-weight="700" fill="#12201e">Official links shown</text>
+  <text x="820" y="502" text-anchor="middle" fill="#3d4b49">janaushadhi.gov.in list,</text>
+  <text x="820" y="524" text-anchor="middle" fill="#3d4b49">Kendra locator,</text>
+  <text x="820" y="546" text-anchor="middle" fill="#3d4b49">helpline 1800-180-8080</text>
+</svg>

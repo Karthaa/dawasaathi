@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DawaSaathi · Find the Jan Aushadhi generic for your medicine</title>
+  <meta name="description" content="Type the composition on your medicine strip. DawaSaathi finds the Jan Aushadhi generic with the same ingredients, strength, form and release type from the official PMBI price list, and shows what you could save. An open agentic website: any AI agent can use it.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="ui.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="DawaSaathi home">
+        <img src="favicon.svg" alt="" width="32" height="32">
+        <span>Dawa<span class="brand-accent">Saathi</span></span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#find">Find</a>
+        <a href="#my-list">My list</a>
+        <a href="#assistant">Ask the agent</a>
+        <a href="#how">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Open agentic website · Jan Aushadhi · India</p>
+          <h1>The same medicine,<br><span class="hl">for a fraction of the price.</span></h1>
+          <p class="lede">Type the composition printed on your strip. DawaSaathi checks it against all <strong data-product-count>2,453</strong> products in the Government of India's Jan Aushadhi price list and tells you which generic has the <em>same</em> ingredients, strength, form and release type, and every way the others differ.</p>
+          <ul class="stats" aria-label="About the data">
+            <li><strong id="stat-products">2,453</strong><span>official products</span></li>
+            <li><strong id="stat-molecules">1,385</strong><span>molecules we can read</span></li>
+            <li><strong id="stat-date">21 Dec 2026</strong><span>price list date</span></li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-label="Why it matters">
+          <p class="hero-card-title">Why this matters</p>
+          <p>A large share of health spending in India is paid by families out of their own pockets, much of it on medicines. Jan Aushadhi Kendras sell generics at government-set prices, but a patient holding a branded strip rarely knows which generic matches it.</p>
+          <p class="small">DawaSaathi only matches compositions. Ask your doctor or pharmacist before you switch.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="find" class="section">
+      <div class="wrap">
+        <h2>Find your generic</h2>
+        <form id="search-form" class="search" role="search">
+          <label for="search-input" class="sr-only">Composition on your strip</label>
+          <input id="search-input" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. Telmisartan 40 mg, or Pantoprazole 40 + Domperidone 30 SR" required minlength="3" maxlength="200">
+          <button class="btn" type="submit">Find generic</button>
+        </form>
+        <div class="chips" aria-label="Examples">
+          <span class="chips-label">Try:</span>
+          <button type="button" class="chip" data-example="Telmisartan 40 mg">Telmisartan 40 mg</button>
+          <button type="button" class="chip" data-example="Metformin 500 SR">Metformin 500 SR</button>
+          <button type="button" class="chip" data-example="Dolo 650">Dolo 650</button>
+          <button type="button" class="chip" data-example="Pantoprazole 40 + Domperidone 30 SR capsule">Pantoprazole + Domperidone SR</button>
+          <button type="button" class="chip" data-example="Vitamin D3 60000 IU">Vitamin D3 60000 IU</button>
+          <button type="button" class="chip" data-example="Thyronorm 50">Thyronorm 50</button>
+        </div>
+        <div id="results" class="results" aria-live="polite">
+          <p class="empty">Results show up here. We match on the <strong>active ingredients</strong>, <strong>strength</strong>, <strong>dosage form</strong> and <strong>release type</strong> (SR, ER, GR…), and list every difference.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="my-list" class="section alt">
+      <div class="wrap">
+        <div class="list-head">
+          <h2>My medicine list <span id="list-count" class="count">empty</span></h2>
+          <div class="list-buttons">
+            <button type="button" class="btn small ghost" id="print-list">Print for the pharmacist</button>
+            <button type="button" class="btn small ghost" id="clear-list">Clear list</button>
+          </div>
+        </div>
+        <div id="clear-confirm" class="notice warn confirm-bar" hidden>
+          <span id="clear-confirm-text"></span>
+          <button type="button" class="btn small" id="clear-yes">Clear the list</button>
+          <button type="button" class="btn small ghost" id="clear-no">Keep my list</button>
+        </div>
+        <div id="list-body"></div>
+        <div id="list-totals" class="totals" aria-live="polite"></div>
+        <p class="small muted">Your list stays in this browser only. Prices are maximum retail prices (MRP) from the official list.</p>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant section" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <h2 id="assistant-heading">Ask the DawaSaathi agent</h2>
+        <p>Paste a whole prescription, in English, Malayalam, Hindi, Tamil or any language you write in. The agent reads each line, finds the matching generics with this page's own search, works out monthly costs from the doses, and builds your list. It never sees a password or payment details, and your list stays in this browser.</p>
+        <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below, using your own key. Nothing goes to another site unless you agree on a card first.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <div class="how-grid">
+          <figure class="diagram">
+            <img src="img/architecture.svg" alt="Diagram: the visitor talks to the DawaSaathi assistant in their browser. It delegates prescription reading to a second agent, and calls the page's own search, price and list tools over the official PMBI list. Clearing the list asks the visitor to confirm in the browser.">
+            <figcaption>Everything runs in your browser, on the AI provider and key you choose.</figcaption>
+          </figure>
+          <div class="how-text">
+            <ol class="steps">
+              <li><strong>Read.</strong> A rules engine reads each product name in the official list into active ingredients, salt, strength, dosage form and release type. The same rules read what you type.</li>
+              <li><strong>Match.</strong> A product is the <em>same medicine</em> only if all four agree. Anything else is shown as <em>close, but check</em> with the exact difference, or <em>related only</em>.</li>
+              <li><strong>Compare.</strong> You give the MRP and pack size printed on your own strip. We work out the price per dose and per month. We never guess brand prices.</li>
+              <li><strong>Agents.</strong> The page publishes an <a href="dawasaathi.network.json">agent network</a> under the <a href="https://github.com/cognizant-ai-labs/agentic-web">Open Agentic Web</a> spec. Its agents call the same functions the buttons call, so any AI agent, on any site, can use DawaSaathi without scraping it.</li>
+            </ol>
+            <h3>Where the data comes from</h3>
+            <p>The <a href="https://janaushadhi.gov.in/product-portfolio/product-mrp-list">Product &amp; MRP List</a> of the Pradhan Mantri Bhartiya Janaushadhi Pariyojana, published by the Pharmaceuticals &amp; Medical Devices Bureau of India (PMBI), as downloaded on 21 December 2026. Products the list marks with a zero MRP are "under process" and have no price here.</p>
+            <h3>What it will not do</h3>
+            <ul class="limits">
+              <li>It gives no medical advice and does not tell you to switch medicines.</li>
+              <li>It does not know branded prices. You type them from your own pack.</li>
+              <li>It does not know live stock at real Kendras. Use the <a href="https://janaushadhi.gov.in/">official Kendra locator</a> or call 1800-180-8080.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>DawaSaathi is an independent, open-source project.</strong> It is not run by, or affiliated with, PMBI, the Department of Pharmaceuticals or the Government of India. Price data © PMBI, reproduced with attribution from <a href="https://janaushadhi.gov.in/">janaushadhi.gov.in</a>.</p>
+      <p>Built for the Open Agentic Web Challenge · <a href="https://github.com/Karthaa/dawasaathi">Source code</a> · <a href="agent-manifest.json">agent-manifest.json</a></p>
+    </div>
+  </footer>
+</body>
+</html>
