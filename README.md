@@ -10,8 +10,8 @@ DawaSaathi (Hindi for "medicine companion") is an open agentic website for India
 
 It is built on the [Open Agentic Web](https://github.com/cognizant-ai-labs/agentic-web) protocol, so other agent websites can call it too.
 
-- Live site: https://dawasaathi.vercel.app
-- Example link: https://dawasaathi.vercel.app/?q=Pantoprazole+40+mg+%2B+Domperidone+30+mg+SR#find
+- Live site: https://karthaa.github.io/dawasaathi/
+- Example link: https://karthaa.github.io/dawasaathi/?q=Pantoprazole+40+mg+%2B+Domperidone+30+mg+SR#find
 - Entry for the [Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/)
 
 ![Search results for Pantoprazole 40 mg + Domperidone 30 mg SR](img/screens/results.jpg)
