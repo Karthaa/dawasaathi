@@ -38,6 +38,18 @@ A wrong guess is risky. "Pantoprazole 40 + Domperidone 30 **SR**" and "Pantopraz
 - **Refuses to guess.** If it doesn't recognise a brand name, it says so and asks for the composition printed on the strip. The agents give no medical advice, and they direct emergencies to 112.
 - **Is itself a service.** Any other agent website can call DawaSaathi's network, after its own visitor agrees, and use its read-only search and price comparison.
 
+## Screenshots
+
+From a live run on the published site, with a free model through OpenRouter (details under [Testing](#testing)):
+
+![The assistant's answer for a pasted prescription: three exact matches and the monthly total](img/screens/assistant-prescription.jpg)
+
+![Developer view: the front agent hands the prescription to prescription_reader, which calls the page's search once per medicine](img/screens/agent-trace.jpg)
+
+![The medicine list the assistant built, with doses per day and the 30-day total](img/screens/my-list.jpg)
+
+![Clearing the list: the browser asks first and names every medicine that will go](img/screens/clear-confirm.jpg)
+
 ## How it works
 
 ![Architecture: everything runs in the visitor's browser](img/architecture.svg)
@@ -115,6 +127,21 @@ The Open Agentic Web conformance check (`conformance/check_site.mjs` from the ch
 - **P4:** passes for `clear_list`. It warns that `remove_from_list` has "remove" in its name. That action is a write on purpose, because a removed medicine can be added back.
 - **P2:** the one real model request could not run, because the build machine's network blocks the model router. It runs in the judges' check.
 
+### Live run with a real model
+
+On 21 December 2026, on https://karthaa.github.io/dawasaathi/, with `z-ai/glm-5.3:free` through OpenRouter (connected with the page's own "Connect with OpenRouter" button):
+
+1. "Tab Telma 40 1-0-0, Tab Glycomet SR 500 1-0-1, Tab Atorva 10 0-0-1. Which Jan Aushadhi medicines are the same, and what will a month cost?"
+   - The front agent called `prescription_reader` once. The reader called `website_find_generic` three times, once per medicine.
+   - The answer matched codes 300, 372 and 266, all "same", at 1, 2 and 1 doses a day: ₹37.14 + ₹64.74 + ₹27.24 = ₹129.12 for 30 days. It invented no brand prices and offered to add the three.
+   - The whole message took 43 seconds: four model calls, and 9 ms for the three searches.
+2. "Yes, add all three to my list." Three `website_add_to_list` calls. The page's list showed the three medicines and ₹129.12.
+3. "Please clear my medicine list." `website_get_page_state`, then `website_clear_list` with the list's version. The browser's confirmation named all three medicines. That run stopped at the dialog; what happens after the visitor confirms or declines is covered by the automated tests above.
+
+An earlier run on the same day, before the prescription reader was told to answer in plain text, tried to draw a card twice and ran past the runtime's 90-second limit for one message. That is why its instructions now say to answer in one short line per medicine.
+
+The screenshots above come from this run. The page was saved from the browser and drawn again at 1280 pixels wide, and the last characters of the key are masked.
+
 ## Safety and privacy
 
 - **No medical advice.** Matches are about composition only. The page and the agents tell the visitor to confirm any switch with their doctor or pharmacist.
@@ -129,6 +156,7 @@ The Open Agentic Web conformance check (`conformance/check_site.mjs` from the ch
 - **No live stock.** To know whether a Kendra has a product today, use the official locator or the PMBJP helpline, 1800-180-8080.
 - **Few brand names.** Only about 30 very common Indian brands are recognised. For any other brand, the visitor types the composition printed on the strip.
 - **Text only.** It cannot read photos yet.
+- **Free models are slow.** With the free model we tested, a three-medicine prescription took 43 to 55 seconds, and the runtime gives each message 90 seconds. A faster model, chosen in ⚙ AI model settings, shortens the wait.
 - **Insulin and some biologicals** parse imperfectly, because the official names mix units and devices.
 - **Not a clinical judgement.** "Same composition" says nothing about bioequivalence, excipients or the patient. Those are for the doctor or pharmacist.
 
