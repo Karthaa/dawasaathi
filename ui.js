@@ -260,10 +260,12 @@ class PageView {
         }, "✕"))))));
     box.replaceChildren(table);
     const t = state.totals;
-    $("#list-totals").replaceChildren(
+    // replaceChildren would print a null as the text "null", so leave the missing rows out.
+    $("#list-totals").replaceChildren(...[
       el("div", { class: "total" }, el("span", {}, "Jan Aushadhi, 30 days"), el("strong", {}, rupee(t.janAushadhiPer30Days))),
       t.brandPer30Days !== null ? el("div", { class: "total" }, el("span", {}, `Your brands, 30 days (${t.withBrandPrices} with prices)`), el("strong", {}, rupee(t.brandPer30Days))) : null,
-      t.saving30Days !== null ? el("div", { class: "total big" }, el("span", {}, "You could save"), el("strong", {}, `${rupee(t.saving30Days)} a month · ${rupee(t.savingPerYear)} a year`)) : null);
+      t.saving30Days !== null ? el("div", { class: "total big" }, el("span", {}, "You could save"), el("strong", {}, `${rupee(t.saving30Days)} a month · ${rupee(t.savingPerYear)} a year`)) : null,
+    ].filter(Boolean));
   }
 }
 

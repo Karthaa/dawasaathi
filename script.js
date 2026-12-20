@@ -55,6 +55,14 @@ export class Page {
     }
   }
 
+  /**
+   * The price of one tablet or capsule, not rounded, or null when the official list has
+   * no MRP for it or does not sell it by the unit. Totals use it; the page shows it rounded.
+   */
+  static exactUnitPrice(item) {
+    return item && item.priced && item.pack && item.pack.count ? item.mrp / item.pack.count : null;
+  }
+
   static refusal(reason, field) {
     return field ? { ok: false, reason, field } : { ok: false, reason };
   }
@@ -117,6 +125,11 @@ export class Page {
         unitSize: r.unitSize,
         mrp: r.priced ? r.mrp : null,
         pricePerDose: r.unitPrice,
+        // Worked out from the exact unit price, so the assistant never multiplies a
+        // rounded per-dose price. Multiply by doses per day for a dose plan.
+        pricePer30DaysAtOneDoseADay: Page.exactUnitPrice(this.catalog.byCode.get(r.drugCode)) === null
+          ? null
+          : round2(Page.exactUnitPrice(this.catalog.byCode.get(r.drugCode)) * 30),
         group: r.group,
         form: r.form,
         release: r.release,
@@ -262,8 +275,9 @@ export class Page {
     let comparable = 0;
     const items = this.list.map((entry) => {
       const item = this.catalog.byCode.get(entry.drugCode);
+      const exact = Page.exactUnitPrice(item);
       const perDose = item.unitPrice;
-      const month = perDose !== null ? round2(perDose * 30 * entry.dosesPerDay) : null;
+      const month = exact !== null ? round2(exact * 30 * entry.dosesPerDay) : null;
       const row = {
         drugCode: entry.drugCode,
         genericName: item.genericName,

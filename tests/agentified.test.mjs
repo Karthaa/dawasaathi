@@ -561,8 +561,11 @@ class AgentifiedSiteTest {
     assert.equal(row.dosesPerDay, 2);
     assert.match(row.genericName, /atorvastatin/i);
     assert.equal(after.list.version, before.list.version + 1);
-    // 30 days at two doses a day, from the product's own price per dose.
-    assert.equal(row.janAushadhiPer30Days, Math.round(row.janAushadhiPerDose * 60 * 100) / 100);
+    // ₹9.08 for 10 tablets is ₹0.908 a tablet, so 60 tablets in 30 days cost ₹54.48. The
+    // total uses the exact price, not the rounded ₹0.91 the page shows per dose.
+    assert.equal(row.mrp, 9.08);
+    assert.equal(row.janAushadhiPerDose, 0.91);
+    assert.equal(row.janAushadhiPer30Days, 54.48);
     await assert.rejects(dispatchToolCall(ctx, entry, {
       drugCode: "no-such-id",
       dosesPerDay: 1,
